@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestión de Radicados - Visor PDF & Alertas Email</title>
+  <meta name="description" content="Gestión de radicados con visor PDF, notificaciones por correo electrónico, Drive y Excel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navbar / Toolbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-icon">📊</div>
+        <div>
+          <h1>Control de Radicados & Alertas Email</h1>
+          <span class="subtitle">Gestión Documental | Don Ramón & Encargada</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button id="btnVerHistorial" class="btn btn-secondary" title="Ver / Ocultar Historial Completo de Radicados">
+          <span>📜 Historial de Radicados</span>
+        </button>
+        <button id="btnSimularAlertas" class="btn btn-warning" title="Simular alertas por correo electrónico a 15, 10, 5 o 3 días">
+          <span>📧 Simular Alertas Email</span>
+        </button>
+        <button id="btnSincronizarDrive" class="btn btn-secondary" title="Exportar reporte a Google Drive">
+          <span>☁️ Exportar Excel Drive</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContentArea">
+      <!-- 1. Cuadro del Documento PDF (Visor Principal) -->
+      <section class="panel pdf-viewer-panel">
+        <div class="panel-header flex-header">
+          <div>
+            <h2>📄 Visor de Documento PDF</h2>
+            <p>Visualización y extracción automática de datos</p>
+          </div>
+          <input type="file" id="pdfInput" accept="application/pdf,image/*" style="display: none;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('pdfInput').click()">
+            <span>📂 Cargar PDF / Archivo</span>
+          </button>
+        </div>
+
+        <!-- PDF Interactive Dropzone / Container -->
+        <div class="pdf-container-box">
+          <div id="pdfEmptyState" class="pdf-empty-state">
+            <div class="pdf-big-icon">📄</div>
+            <h3>Sin documento cargado</h3>
+            <p>Haz clic en <strong>Cargar PDF / Archivo</strong> para previsualizar el documento y extraer la información automáticamente.</p>
+          </div>
+
+          <!-- Embedded Frame for Live PDF Preview -->
+          <iframe id="pdfPreviewFrame" class="pdf-frame" style="display: none;"></iframe>
+        </div>
+
+        <div id="pdfStatusMsg" class="pdf-status-msg" style="display: none;"></div>
+      </section>
+
+      <!-- 2. Formulario de Registro -->
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2>📝 Registrar Radicado</h2>
+          <p>Verifica los datos extraídos e indica el responsable</p>
+        </div>
+
+        <form id="radicadoForm" class="radicado-form">
+          <div class="form-group">
+            <label for="registradoPor">Persona que Radica (Registrado Por) *</label>
+            <input type="text" id="registradoPor" placeholder="Ej. Encargada / Don Ramón" required>
+          </div>
+
+          <div class="form-group">
+            <label for="peticionario">Peticionario *</label>
+            <input type="text" id="peticionario" placeholder="Ej. Vecino / Solicitante" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dependencia">Dependencia *</label>
+            <input type="text" id="dependencia" placeholder="Ej. Tesorería / Mantenimiento" required>
+          </div>
+
+          <div class="form-group">
+            <label for="correoDrive">Correo Destino / Drive *</label>
+            <input type="email" id="correoDrive" placeholder="ej. encargada@empresa.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contexto">Contexto / Detalle de la Petición</label>
+            <textarea id="contexto" rows="2" placeholder="Resumen o contexto del radicado..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="diasParaVencer">Días para Vencer *</label>
+            <select id="diasParaVencer" required>
+              <option value="3">🚨 3 Días (Alerta Máxima)</option>
+              <option value="5">🚨 5 Días (Atención Urgente)</option>
+              <option value="10" selected>⚠️ 10 Días (Prevención)</option>
+              <option value="15">⚠️ 15 Días (Prevención Inicial)</option>
+              <option value="30">📅 30 Días</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnGuardar">
+            <span>➕ Guardar en Drive & Notificar Correo</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- 3. Panel Hoja de Cálculo Tipo Excel / Historial (Oculto por defecto) -->
+    <section class="panel data-panel" id="historialSection" style="display: none; margin-top: 1rem;">
+      <div class="panel-header flex-header">
+        <div>
+          <h2>📑 Historial de Radicados - Hoja de Cálculo</h2>
+          <p>Lista oficial completa de correspondencia e imágenes de radicación</p>
+        </div>
+
+        <div class="table-controls">
+          <button id="btnDescargarExcel" class="btn btn-primary btn-sm" title="Descargar archivo Excel (.csv) a tu equipo">
+            <span>📥 Descargar Excel (.csv)</span>
+          </button>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar radicado...">
+          </div>
+          <select id="filterEstado" class="select-sm">
+            <option value="">Todos los Estados</option>
+            <option value="Pendiente">Pendientes</option>
+            <option value="Resuelto">Resueltos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Spreadsheet Grid Table -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>FECHA REGISTRO (1)</th>
+              <th>REGISTRADO POR (2)</th>
+              <th>PETICIONARIO (3)</th>
+              <th>DEPENDENCIA (4)</th>
+              <th>CORREO DESTINO (5)</th>
+              <th>ESTADO (6)</th>
+              <th>FECHA VENCIMIENTO (7)</th>
+              <th>CONTEXTO & DOCUMENTO (8)</th>
+            </tr>
+          </thead>
+          <tbody id="radicadosTableBody">
+            <tr>
+              <td colspan="8" class="loading-cell">Cargando registros del historial...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Visualizador de Documento / Imagen -->
+  <div id="docModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="font-size: 1.25rem;">🏛️</span>
+          <div>
+            <h3 id="modalNumeroRadicado">Documento Oficial</h3>
+            <span class="modal-subtitle" id="modalFechaRadicacion">Fecha: --/--/----</span>
+          </div>
+        </div>
+        <button class="btn-close-modal" onclick="cerrarModalDocumento()">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="official-stamp-box">
+          <div class="stamp-badge">SELLO DIGITAL DE RADICACIÓN</div>
+          <div class="stamp-details" id="stampDetails">RAD-2026-0001 | ESTADO: PENDIENTE</div>
+        </div>
+
+        <div class="doc-details-grid">
+          <div>
+            <label>REGISTRADO POR (RESPONSABLE):</label>
+            <strong id="modalRegistradoPor">--</strong>
+          </div>
+          <div>
+            <label>PETICIONARIO:</label>
+            <strong id="modalPeticionario">--</strong>
+          </div>
+          <div>
+            <label>DEPENDENCIA:</label>
+            <strong id="modalDependencia">--</strong>
+          </div>
+          <div>
+            <label>CORREO DRIVE DESTINO:</label>
+            <strong id="modalCorreoDrive">--</strong>
+          </div>
+          <div>
+            <label>FECHA VENCIMIENTO:</label>
+            <strong id="modalFechaVencimiento">--</strong>
+          </div>
+        </div>
+
+        <div class="doc-context-box">
+          <label>CONTEXTO Y OBSERVACIONES DEL DOCUMENTO:</label>
+          <p id="modalContextoText">Sin observaciones adicionales.</p>
+        </div>
+
+        <div class="document-paper-preview">
+          <div class="paper-header">
+            <span>REPUBLICA DE COLOMBIA - SISTEMA DE RADICADOS</span>
+            <span>DOCUMENTO OFICIAL DE CORRESPONDENCIA</span>
+          </div>
+          <div class="paper-body">
+            <div style="font-family: monospace; font-size: 0.8rem; color: #334155; line-height: 1.6;">
+              <p>Por medio del presente documento se hace constar la recepción formal de la petición efectuada ante la dependencia correspondiente.</p>
+              <br>
+              <p><strong>REGISTRO:</strong> <span id="paperCode">RAD-XXXX</span></p>
+              <p><strong>RADICADO POR:</strong> <span id="paperRegistradoPor">Encargada</span></p>
+              <p><strong>DESTINATARIO DRIVE:</strong> <span id="paperEmail">encargada@empresa.com</span></p>
+              <p><strong>SITUACIÓN ACTUAL:</strong> Archivo almacenado en Google Drive y notificado mediante Correo Electrónico a los responsables.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="cerrarModalDocumento()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+:root {
+  --excel-green: #107c41;
+  --excel-green-hover: #0e6b37;
+  --excel-header-bg: #107c41;
+  --excel-header-text: #ffffff;
+  
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --border-grid: #dbe2ea;
+  --border-subtle: #e2e8f0;
+  
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  
+  --badge-alert-3: #fef2f2;
+  --badge-alert-3-text: #991b1b;
+  --badge-alert-3-border: #fca5a5;
+
+  --badge-alert-5: #fff7ed;
+  --badge-alert-5-text: #c2410c;
+  --badge-alert-5-border: #fdba74;
+
+  --badge-alert-10: #fef3c7;
+  --badge-alert-10-text: #b45309;
+  --badge-alert-10-border: #fcd34d;
+
+  --badge-alert-15: #e0f2fe;
+  --badge-alert-15-text: #0369a1;
+  --badge-alert-15-border: #bae6fd;
+
+  --badge-done-bg: #dcfce7;
+  --badge-done-text: #15803d;
+  --badge-done-border: #86efac;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Excel Style Toolbar Header */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-grid);
+  border-top: 4px solid var(--excel-green);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-icon {
+  font-size: 1.35rem;
+  background: rgba(16, 124, 65, 0.1);
+  color: var(--excel-green);
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: bold;
+}
+
+.brand h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Main Content Grid */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panels */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.panel-header {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.panel-header h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.panel-header p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.flex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+}
+
+/* PDF Viewer Box Panel */
+.pdf-viewer-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-container-box {
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pdf-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  gap: 0.5rem;
+}
+
+.pdf-big-icon {
+  font-size: 3rem;
+  color: var(--excel-green);
+  background: rgba(16, 124, 65, 0.08);
+  padding: 0.75rem 1rem;
+  border-radius: 50%;
+}
+
+.pdf-empty-state h3 {
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.pdf-empty-state p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 380px;
+  border: none;
+  border-radius: var(--radius-sm);
+}
+
+.pdf-status-msg {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.75rem;
+}
+
+/* Form Styling */
+.radicado-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+input, select, textarea {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.8rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--excel-green);
+  box-shadow: 0 0 0 2px rgba(16, 124, 65, 0.15);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.775rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.725rem;
+}
+
+.btn-primary {
+  background: var(--excel-green);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--excel-green-hover);
+}
+
+.btn-warning {
+  background: #fffbebf5;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+.btn-warning:hover {
+  background: #fef3c7;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* Controls */
+.table-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 0 0.5rem;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0;
+  width: 170px;
+  font-size: 0.775rem;
+}
+.search-box input:focus {
+  box-shadow: none;
+}
+
+.select-sm {
+  font-size: 0.775rem;
+  padding: 0.35rem 0.5rem;
+}
+
+/* Authentic Excel Table Styling */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.775rem;
+}
+
+.data-table th {
+  background: var(--excel-header-bg);
+  color: var(--excel-header-text);
+  padding: 0.55rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: 1px solid #0d6937;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border-grid);
+  vertical-align: middle;
+  color: #1e293b;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.data-table tbody tr:hover {
+  background-color: #e2e8f0;
+}
+
+/* Cell specifics */
+.code-badge {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--excel-green);
+  background: #f0fdf4;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  border: 1px solid #bbf7d0;
+  display: inline-block;
+}
+
+.loading-cell {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* Escalated Badges */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.badge-alert-3 { background: var(--badge-alert-3); color: var(--badge-alert-3-text); border-color: var(--badge-alert-3-border); }
+.badge-alert-5 { background: var(--badge-alert-5); color: var(--badge-alert-5-text); border-color: var(--badge-alert-5-border); }
+.badge-alert-10 { background: var(--badge-alert-10); color: var(--badge-alert-10-text); border-color: var(--badge-alert-10-border); }
+.badge-alert-15 { background: var(--badge-alert-15); color: var(--badge-alert-15-text); border-color: var(--badge-alert-15-border); }
+.badge-done { background: var(--badge-done-bg); color: var(--badge-done-text); border-color: var(--badge-done-border); }
+
+.contexto-preview {
+  font-size: 0.725rem;
+  color: #475569;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-icon {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 0.25rem 0.45rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.725rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn-icon:hover {
+  background: #f1f5f9;
+}
+
+/* MODAL VISUALIZADOR DE DOCUMENTO */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-grid);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+  background: var(--excel-green);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.modal-subtitle {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+.btn-close-modal:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.modal-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.official-stamp-box {
+  border: 2px dashed var(--excel-green);
+  background: #f0fdf4;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.stamp-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--excel-green);
+  letter-spacing: 1px;
+}
+
+.stamp-details {
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 0.25rem;
+}
+
+.doc-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  background: #f8fafc;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-grid);
+}
+
+.doc-details-grid label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.doc-details-grid strong {
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+.doc-context-box {
+  background: #ffffff;
+  border: 1px solid var(--border-grid);
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.doc-context-box label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.doc-context-box p {
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.document-paper-preview {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.paper-header {
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.modal-footer {
+  padding: 0.75rem 1.25rem;
+  background: #f8fafc;
+  border-top: 1px solid var(--border-grid);
+  display: flex;
+  justify-content: flex-end;
+}

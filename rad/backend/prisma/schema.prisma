@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Radicado {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  numeroRadicado   String   @unique
+  fechaRadicacion  DateTime @default(now())
+  peticionario     String
+  dependencia      String
+  correoDrive      String?
+  registradoPor    String?  // Nombre de la persona que hizo el radicado (ej. Encargada / Don Ramón)
+  contexto         String?
+  estado           String   @default("Pendiente")
+  fechaVencimiento DateTime
+  urlDrive         String?
+  archivoNombre    String?
+}
